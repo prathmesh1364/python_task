@@ -1,0 +1,14 @@
+
+<h2>Add Patient</h2>
+
+<form method="POST" enctype="multipart/form-data">
+
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit">Save Patient</button>
+
+</form>
+
+<a href="{% url 'patient_list' %}">View Patients</a>

@@ -1,0 +1,22 @@
+
+<h2>Department List</h2>
+
+<a href="{% url 'add_department' %}">Add Department</a>
+
+{% for department in departments %}
+
+    <h3>{{ department.name }}</h3>
+
+    <p>{{ department.description }}</p>
+
+    <p>Hospital: {{ department.hospital.name }}</p>
+
+    <a href="{% url 'update_department' department.id %}">Edit</a>
+
+    <a href="{% url 'delete_department' department.id %}">Delete</a>
+
+    <hr>
+
+{% empty %}
+    <p>No departments found.</p>
+{% endfor %}

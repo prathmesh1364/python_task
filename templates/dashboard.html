@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hospital Dashboard</title>
+</head>
+<body>
+
+    <h1>Hospital Management Dashboard</h1>
+
+    <div>
+        <h2>Total Hospitals</h2>
+        <h3>{{ total_hospitals }}</h3>
+    </div>
+
+    <div>
+        <h2>Total Departments</h2>
+        <h3>{{ total_departments }}</h3>
+    </div>
+
+    <div>
+        <h2>Total Doctors</h2>
+        <h3>{{ total_doctors }}</h3>
+    </div>
+
+    <div>
+        <h2>Total Patients</h2>
+        <h3>{{ total_patients }}</h3>
+    </div>
+
+    <hr>
+
+    <a href="{% url 'add_hospital' %}">Add Hospital</a><br>
+    <a href="{% url 'hospital_list' %}">Hospital List</a><br>
+    <a href="{% url 'add_department' %}">Add Department</a><br>
+    <a href="{% url 'department_list' %}">Department List</a><br>
+    <a href="{% url 'add_doctor' %}">Add Doctor</a><br>
+    <a href="{% url 'doctor_list' %}">Doctor List</a><br>
+    <a href="{% url 'add_patient' %}">Add Patient</a><br>
+    <a href="{% url 'patient_list' %}">Patient List</a>
+
+</body>
+</html>

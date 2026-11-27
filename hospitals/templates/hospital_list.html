@@ -1,0 +1,22 @@
+
+<h2>Hospital List</h2>
+
+<a href="{% url 'add_hospital' %}">Add Hospital</a>
+
+{% for hospital in hospitals %}
+
+    <h3>{{ hospital.name }}</h3>
+    <p>{{ hospital.address }}</p>
+    <p>{{ hospital.contact_number }}</p>
+    <p>{{ hospital.email }}</p>
+
+
+    <a href="{% url 'update_hospital' hospital.id %}">Edit</a>
+
+    <a href="{% url 'delete_hospital' hospital.id %}">Delete</a>
+
+    <hr>
+
+{% empty %}
+    <p>No hospitals found.</p>
+{% endfor %}

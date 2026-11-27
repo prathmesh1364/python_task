@@ -1,0 +1,40 @@
+
+<h2>Doctor List</h2>
+
+<a href="{% url 'add_doctor' %}">Add Doctor</a>
+
+{% for doctor in doctors %}
+
+    <h3>{{ doctor.full_name }}</h3>
+
+    <p>Email: {{ doctor.email }}</p>
+
+    <p>Phone: {{ doctor.phone }}</p>
+
+    <p>Qualification: {{ doctor.qualification }}</p>
+
+    <p>Specialization: {{ doctor.specialization }}</p>
+
+    <p>Experience: {{ doctor.experience }} years</p>
+
+    {% if doctor.profile_image %}
+        <img src="{{ doctor.profile_image.url }}" width="100">
+    {% endif %}
+
+    <p>Departments:</p>
+
+    {% for department in doctor.departments.all %}
+        <span>{{ department.name }}</span>
+    {% endfor %}
+
+    <br>
+
+    <a href="{% url 'update_doctor' doctor.id %}">Edit</a>
+
+    <a href="{% url 'delete_doctor' doctor.id %}">Delete</a>
+
+    <hr>
+
+{% empty %}
+    <p>No doctors found.</p>
+{% endfor %}

@@ -1,0 +1,31 @@
+
+<h2>Patient List</h2>
+
+<a href="{% url 'add_patient' %}">Add Patient</a>
+
+{% for patient in patients %}
+
+    <h3>{{ patient.full_name }}</h3>
+
+    <p>Email: {{ patient.email }}</p>
+    <p>Phone: {{ patient.phone }}</p>
+    <p>Gender: {{ patient.gender }}</p>
+    <p>Hospital: {{ patient.hospital.name }}</p>
+
+
+
+    {% for doctor in patient.doctors.all %}
+        <p>{{ doctor.full_name }}</p>
+    {% empty %}
+        <p>No doctors assigned.</p>
+    {% endfor %}
+
+    <a href="{% url 'update_patient' patient.id %}">Edit</a>
+
+    <a href="{% url 'delete_patient' patient.id %}">Delete</a>
+
+    <hr>
+
+{% empty %}
+    <p>No patients found.</p>
+{% endfor %}

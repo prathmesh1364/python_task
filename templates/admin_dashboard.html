@@ -1,0 +1,6 @@
+<h2>Welcome to Admin Dashboard</h2>
+
+<form method="POST" action="{% url 'logout' %}">
+    {% csrf_token %}
+    <button type="submit">Logout</button>
+</form>
